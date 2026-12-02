@@ -29,28 +29,28 @@
 ## 🚀 Featured Projects
 
 ### 🎬 [Theoria AI](https://github.com/) — AI-Powered Educational Video Platform
-`FastAPI` `React` `TypeScript` `Gemini` `Manim` `PostgreSQL` `AWS (EC2, RDS, S3)` `Nginx` `FFmpeg` `gTTS`
-- Architected and deployed a full-stack AI platform on **AWS (EC2, RDS, S3)** with **Nginx** reverse proxy and HTTPS/SSL for custom-domain access.
-- Built an **8-stage AI pipeline** that turns natural-language math/CS prompts into narrated animated video lessons — lesson planning → scene decomposition → Manim code generation via **Google Gemini**.
-- Designed a custom **Animation DSL** with a validation layer converting LLM-generated JSON into safe Manim scripts, preventing rendering failures before compilation.
-- Built an audio-video sync pipeline (**gTTS + FFmpeg**) and a React/TypeScript studio backed by FastAPI with JWT/OAuth auth and S3 asset storage.
+`FastAPI` `React` `TypeScript` `Gemini` `Manim` `PostgreSQL` `FFmpeg` `AWS (EC2, RDS, S3)` `Nginx`
+- Built an **8-stage pipeline** that turns a math/CS prompt into a narrated **Manim** video: lesson plan, scene decomposition, **Gemini** code generation, render, then **gTTS** narration aligned to scenes with **FFmpeg**.
+- Had Gemini emit a **JSON animation DSL** instead of raw Manim code; a validation layer rejects malformed scenes before compilation, catching render failures early.
+- Deployed on **EC2** behind **Nginx (HTTPS)** with **PostgreSQL on RDS**, assets in **S3**, and **JWT/OAuth** authentication.
 
 ### 📚 [ResearchMate AI](https://github.com/) — RAG-Powered Research Assistant
-`Flask` `LangChain` `ChromaDB` `Gemini API` `PostgreSQL` `React` `TypeScript` `TailwindCSS`
-- Engineered a **ReAct-based LLM agent** with a RAG pipeline over **ChromaDB**, using Google's `text-embedding-004` model for document-grounded Q&A and reference-aware paper drafting.
-- Integrated **Gemini 3.5 Flash** to autonomously read cited papers, inject references, and generate/refine LaTeX content — significantly cutting manual writing effort.
-- Architected a Flask REST backend + React/TypeScript frontend for a seamless researcher workflow from ingestion to draft publication.
+`FastAPI` `LangChain` `Gemini` `PostgreSQL + pgvector` `Docker` `GitHub Actions` `AWS EKS`
+- Built a **FastAPI** backend (REST, WebSocket, SSE) for research-PDF upload, project-scoped **RAG** Q&A and streamed summaries; **PostgreSQL + pgvector** hold both relational data and embeddings.
+- Implemented **RAPTOR-style hierarchical retrieval** (UMAP + GMM clustering, summary tree in pgvector) with a fast mode (2 levels, 3,500-char chunks) and a deep mode (3 levels, 2,000-char chunks).
+- Built a **Gemini LaTeX agent** that edits a paper, compiles with `pdflatex` and feeds errors back, bounded by 20 steps, 20 compile retries and a 180 s timeout, with truncated context and observation windows.
+- Shipped via **GitHub Actions** (ruff, **108 pytest tests**) to **AWS EKS**: OIDC to ECR, IRSA for S3, HPA at 1–2 replicas.
 
 ### ✏️ Real-Time Chalk Stroke Extraction System
-`Python` `OpenCV` `YOLOv8` `Hough Transform` `NumPy`
-- Built a computer vision pipeline to digitize chalkboard content from lecture videos in real time, reducing bandwidth while preserving educational content.
-- Combined HSV masking, Canny edge detection, and Hough line validation with **YOLOv8** segmentation to eliminate instructor occlusion.
-- Designed a **Temporal Confidence Voting (TCV)** algorithm achieving **97.41% precision** at **>25 FPS**.
+`Python` `OpenCV` `YOLOv8` `NumPy`
+- Recovered chalkboard writing from lecture video: HSV masking, Canny edges and Hough-line validation isolate strokes, and **YOLOv8** segmentation masks the instructor to suppress occlusion artifacts.
+- Designed **Temporal Confidence Voting**, committing a stroke only after consistent detection across frames: **97.41% precision** at **>25 FPS**.
 
 ### 🤟 Sanjaya — Real-Time Sign Language Interpreter · *SIH 2025 Finalist*
 `Raspberry Pi 5` `Python` `MediaPipe` `Transformers` `Flutter` `Bluetooth`
 - Built an end-to-end sign language interpretation system combining computer vision, transformer-based gesture recognition, and text-to-speech.
 - Engineered a low-latency, on-device inference pipeline using **MediaPipe** landmark extraction and transformer models for dynamic gesture classification.
+- Trained on a self-collected dataset of **30+ gestures**, reaching **97% accuracy**.
 - Implemented **Bluetooth** communication between a Raspberry Pi 5 and a Flutter app for real-time wireless speech synthesis and portable assistive communication.
 
 ---
